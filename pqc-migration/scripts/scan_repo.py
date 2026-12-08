@@ -510,8 +510,8 @@ def main():
                     help="cap hits shown per rule in --full markdown (default: unlimited)")
     ap.add_argument("--exclude", action="append", default=[], help="glob to skip (repeatable)")
     ap.add_argument("--ignore-file", help="path to .pqcignore file (default: <repo>/.pqcignore)")
-    ap.add_argument("--fail-on", choices=["HIGH", "MEDIUM", "LOW"],
-                    help="exit 1 if any finding at or above this severity (for CI)")
+    ap.add_argument("--fail-on", type=str.upper, choices=["HIGH", "MEDIUM", "LOW"],
+                    help="exit 1 if any finding at or above this severity (for CI; any case)")
     args = ap.parse_args()
 
     if args.max_per_rule is not None and args.max_per_rule <= 0:

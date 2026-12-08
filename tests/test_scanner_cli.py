@@ -45,6 +45,21 @@ class TestScannerCLI(unittest.TestCase):
             r_med_exc = self._run(d, "--exclude", "b.conf", "--fail-on", "MEDIUM")
             self.assertEqual(r_med_exc.returncode, 1)
 
+    def test_fail_on_accepts_any_case(self):
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "b.conf"), "w", encoding="utf-8") as fh:
+                fh.write("ssl_protocols TLSv1.2;\n")
+            for level in ("high", "High", "medium", "low"):
+                r = self._run(d, "--fail-on", level)
+                self.assertEqual(r.returncode, 1, level)
+
+    def test_fail_on_invalid_exits_2(self):
+        with tempfile.TemporaryDirectory() as d:
+            for bad in ("critical", "CRITICAL", ""):
+                r = self._run(d, "--fail-on", bad)
+                self.assertEqual(r.returncode, 2, bad)
+                self.assertIn("invalid choice", r.stderr)
+
     def test_max_per_rule_invalid_exits_2(self):
         with tempfile.TemporaryDirectory() as d:
             for bad in ("0", "-1"):

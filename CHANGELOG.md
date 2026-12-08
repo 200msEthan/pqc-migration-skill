@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- `scan_repo.py --fail-on` accepts severities in any case (`high`, `Medium`, `LOW`); other values still exit 2.
 - Added `schema_version: 1` to `scan_repo.py --json` output (additive; all existing keys unchanged).
 - Added contributor gate (`tools/check.py`), `unittest` suite (`tests/`), golden snapshots (`tests/golden/`), and CI workflow (`.github/workflows/check.yml`).
 
