@@ -32,6 +32,15 @@ class TestRules(unittest.TestCase):
             got_neg = {f["rule"] for f in findings_neg}
             self.assertNotIn(rid, got_neg, f"neg/ fixture for {rid} unexpectedly triggered {rid}")
 
+    def test_rsa_sign_flags_java_with_ecdsa_signatures(self):
+        """#196: Signature.getInstance("...withECDSA") is a classical signature, like "...withRSA"."""
+        findings, _ = scan_repo.scan(os.path.join(FIXTURES_DIR, "rsa-sign", "pos"), [])
+        by_file = {f["file"]: f for f in findings if f["rule"] == "rsa-sign"}
+        self.assertEqual(by_file["SignEcdsa.java"]["lines"], [1, 2, 3])
+
+        findings, _ = scan_repo.scan(os.path.join(FIXTURES_DIR, "rsa-sign", "neg"), [])
+        self.assertNotIn("SignMlDsa.java", {f["file"] for f in findings if f["rule"] == "rsa-sign"})
+
     def test_old_runtime_matches_from_with_platform_flag(self):
         import tempfile
         cases = (
